@@ -24,9 +24,9 @@ export default function Navigation() {
   };
 
   return (
-    <nav className="fixed w-full z-50 transition-all duration-300 bg-gradient-to-r from-black via-gray-900 to-black backdrop-blur-md border-b border-brand-600/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-20 items-center">
+    <nav className="fixed w-full z-50 pt-4 px-4">
+      <div className="max-w-7xl mx-auto bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 backdrop-blur-md border border-brand-600/30 rounded-2xl shadow-lg shadow-black/20 px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-16 items-center">
           <Link to="/" className="flex items-center gap-2 group cursor-pointer">
             <div className="bg-gradient-to-br from-brand-600 to-brand-400 p-2 rounded-xl shadow-lg shadow-brand-500/20 group-hover:shadow-brand-500/40 transition-all">
               <Layers className="h-5 w-5 text-white" />
@@ -84,7 +84,7 @@ export default function Navigation() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-gradient-to-r from-black via-gray-900 to-black border border-brand-600/30 rounded-b-2xl shadow-lg">
+        <div className="md:hidden mt-2 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 border border-brand-600/30 rounded-2xl shadow-lg shadow-black/20">
           <div className="px-4 py-4 space-y-3">
             <button
               onClick={() => scrollToSection('how-it-works')}
