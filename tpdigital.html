@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turf Pro Digital | The Growth Partner for Landscapers</title>
+    <meta name="description" content="We help landscaping and lawn care businesses get more high-paying clients. Website Design, SEO, and Google Ads specifically for the Green Industry.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            950: '#022c22', // Deep Jungle
+                            900: '#064e3b',
+                            800: '#065f46',
+                            600: '#059669',
+                            500: '#10b981', // Primary Green
+                            400: '#34d399',
+                            100: '#d1fae5',
+                            50: '#ecfdf5',  // Light Mint
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-glow': "conic-gradient(from 180deg at 50% 50%, #ecfdf5 0deg, #d1fae5 180deg, #ecfdf5 360deg)",
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        /* Smooth subtle mesh gradient animation */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .animation-delay-1000 {
+            animation-delay: 1s;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* FAQ Accordion Styling */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary ~ * {
+            animation: sweep .3s ease-in-out;
+        }
+        @keyframes sweep {
+            0%    {opacity: 0; transform: translateY(-10px)}
+            100%  {opacity: 1; transform: translateY(0)}
+        }
+        
+        .toggle-icon {
+            transition: transform 0.3s ease;
+        }
+        details[open] .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #10b981;
+            cursor: pointer;
+            margin-top: -10px; 
+            box-shadow: 0 0 10px rgba(16,185,129,0.5);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-brand-100/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 group cursor-pointer">
+                    <div class="bg-gradient-to-br from-brand-600 to-brand-400 p-2 rounded-xl shadow-lg shadow-brand-500/20 group-hover:shadow-brand-500/40 transition-all">
+                        <i data-lucide="sprout" class="h-5 w-5 text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-slate-900">TurfPro<span class="text-brand-600">Digital</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#how-it-works" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Process</a>
+                    <a href="#portfolio" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Work</a>
+                    <a href="#pricing" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Packages</a>
+                    <a href="#audit" class="bg-slate-900 text-white px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-500/30 transition-all">
+                        Get Free Audit
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-slate-900 p-2">
+                    <i data-lucide="menu" class="h-6 w-6"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
+        <!-- Shader/Gradient Background Elements -->
+        <div class="absolute top-0 inset-x-0 h-[800px] bg-hero-glow opacity-60 -z-10 blur-3xl"></div>
+        <div class="absolute top-20 right-0 w-96 h-96 bg-brand-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute top-20 left-0 w-96 h-96 bg-emerald-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Left Column: Copy -->
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-brand-200 text-brand-700 text-xs font-bold uppercase tracking-wide mb-8 shadow-sm">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                        </span>
+                        Accepting New Clients for Spring 2025
+                    </div>
+
+                    <h1 class="text-5xl lg:text-7xl font-extrabold text-slate-900 leading-[1.1] mb-6 tracking-tight">
+                        Fill Your Schedule. <br />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-brand-500 to-emerald-400">Scale Your Brand.</span>
+                    </h1>
+
+                    <p class="text-lg text-slate-600 max-w-xl mb-10 leading-relaxed font-medium">
+                        The all-in-one growth partner for landscaping companies. We combine high-end design with local SEO to turn your website into a 24/7 salesperson.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#pricing" class="w-full sm:w-auto px-8 py-4 bg-slate-900 text-white font-bold text-lg rounded-xl hover:bg-brand-600 transition-all shadow-xl shadow-brand-900/10 hover:shadow-brand-500/25 flex items-center justify-center gap-2">
+                            View Packages <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 bg-white text-slate-700 font-bold text-lg rounded-xl hover:bg-slate-50 border border-slate-200 transition-all flex items-center justify-center gap-2 shadow-sm">
+                            Recent Work
+                        </a>
+                    </div>
+                    
+                    <div class="mt-12 flex items-center gap-4 text-sm font-semibold text-slate-500">
+                        <div class="flex -space-x-3">
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center overflow-hidden"><img src="https://i.pravatar.cc/100?img=33" alt="User"></div>
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center overflow-hidden"><img src="https://i.pravatar.cc/100?img=11" alt="User"></div>
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center overflow-hidden"><img src="https://i.pravatar.cc/100?img=59" alt="User"></div>
+                        </div>
+                        <p>Trusted by 50+ Landscapers</p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Abstract Growth Dashboard -->
+                <div class="relative w-full max-w-lg mx-auto lg:max-w-none reveal">
+                    <div class="absolute top-10 right-0 w-72 h-72 bg-brand-300 rounded-full mix-blend-multiply filter blur-2xl opacity-40 animate-blob"></div>
+                    <div class="absolute -bottom-8 left-10 w-72 h-72 bg-emerald-300 rounded-full mix-blend-multiply filter blur-2xl opacity-40 animate-blob animation-delay-2000"></div>
+                    
+                    <div class="relative rounded-2xl bg-white/90 backdrop-blur-xl border border-white/40 shadow-2xl overflow-hidden transform transition-all hover:scale-[1.01] duration-500 z-10">
+                        <div class="h-10 bg-slate-50/80 border-b border-slate-100 flex items-center px-4 space-x-2">
+                            <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                        </div>
+                        
+                        <div class="p-6 md:p-8">
+                             <div class="flex justify-between items-end mb-8">
+                                <div>
+                                    <p class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-1">Total Revenue</p>
+                                    <h3 class="text-4xl font-extrabold text-slate-900">$142,394</h3>
+                                </div>
+                                <div class="flex items-center gap-1 bg-emerald-100 px-3 py-1.5 rounded-full text-emerald-700 font-bold text-sm border border-emerald-200">
+                                    <i data-lucide="trending-up" class="w-4 h-4"></i> +127%
+                                </div>
+                            </div>
+                            
+                            <div class="h-48 flex items-end justify-between gap-3 md:gap-4">
+                                 <div class="w-full bg-slate-100 rounded-t-lg h-[35%] hover:bg-brand-100 transition-colors relative group">
+                                     <div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs py-1 px-2 rounded">$12k</div>
+                                 </div>
+                                 <div class="w-full bg-slate-100 rounded-t-lg h-[45%] hover:bg-brand-100 transition-colors relative group">
+                                     <div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs py-1 px-2 rounded">$24k</div>
+                                 </div>
+                                 <div class="w-full bg-slate-100 rounded-t-lg h-[40%] hover:bg-brand-100 transition-colors relative group">
+                                    <div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs py-1 px-2 rounded">$21k</div>
+                                 </div>
+                                 <div class="w-full bg-brand-200/50 rounded-t-lg h-[65%] hover:bg-brand-200 transition-colors relative group">
+                                    <div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs py-1 px-2 rounded">$45k</div>
+                                 </div>
+                                 <div class="w-full bg-brand-300/50 rounded-t-lg h-[75%] hover:bg-brand-300 transition-colors relative group">
+                                    <div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs py-1 px-2 rounded">$68k</div>
+                                 </div>
+                                 <div class="w-full bg-gradient-to-t from-brand-600 to-brand-400 rounded-t-lg h-[95%] shadow-[0_0_20px_rgba(16,185,129,0.4)] relative group">
+                                    <div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs py-1 px-2 rounded">$142k</div>
+                                 </div>
+                            </div>
+                            
+                            <div class="mt-6 pt-6 border-t border-slate-100 flex justify-between text-xs text-slate-400 font-semibold">
+                                <span>JAN</span>
+                                <span>FEB</span>
+                                <span>MAR</span>
+                                <span>APR</span>
+                                <span>MAY</span>
+                                <span class="text-brand-600">JUN</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -right-4 top-20 bg-white p-4 rounded-xl shadow-xl border border-slate-100 flex items-center gap-3 animate-float animation-delay-1000 max-w-[220px] z-20">
+                        <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 shrink-0">
+                            <i data-lucide="bell" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-900">New Lead Received!</p>
+                            <p class="text-[10px] text-slate-500 font-medium">"Looking for hardscaping quote..."</p>
+                        </div>
+                    </div>
+
+                    <div class="absolute -left-6 bottom-32 bg-white p-4 rounded-xl shadow-xl border border-slate-100 flex items-center gap-3 animate-float max-w-[200px] z-20">
+                         <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" class="w-5 h-5" alt="Google">
+                        </div>
+                        <div>
+                             <p class="text-xs font-bold text-slate-900">Rank #1</p>
+                            <p class="text-[10px] text-slate-500 font-medium">"Landscapers Near Me"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Strip -->
+    <div class="py-10 border-y border-slate-100 bg-white/50 reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Powering Local Giants</p>
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+                <h3 class="text-xl font-bold text-slate-800">Green<span class="text-brand-600">Scapes</span></h3>
+                <h3 class="text-xl font-bold text-slate-800">Yard<span class="text-brand-600">Master</span></h3>
+                <h3 class="text-xl font-bold text-slate-800">Eco<span class="text-brand-600">Turf</span></h3>
+                <h3 class="text-xl font-bold text-slate-800">Precision<span class="text-brand-600">Cut</span></h3>
+                <h3 class="text-xl font-bold text-slate-800">Nature<span class="text-brand-600">Edge</span></h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                <h2 class="text-4xl font-extrabold text-slate-900 mb-6">Your Path to <span class="text-brand-600">Market Dominance</span></h2>
+                <p class="text-slate-600 text-lg">We don't guess. We use a proven 3-step framework designed specifically for the green industry to turn your territory into a lead-generating machine.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-12 left-1/6 right-1/6 h-0.5 bg-gradient-to-r from-transparent via-brand-200 to-transparent -z-10"></div>
+
+                <!-- Step 1 -->
+                <div class="relative text-center group reveal">
+                    <div class="w-24 h-24 bg-brand-50 rounded-2xl mx-auto flex items-center justify-center mb-6 shadow-sm border border-brand-100 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
+                        <i data-lucide="scan-search" class="w-10 h-10 text-brand-600 group-hover:text-white"></i>
+                    </div>
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-brand-600 font-bold text-xs py-1 px-3 rounded-full border border-brand-100 shadow-sm">STEP 01</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">The Deep Dive Audit</h3>
+                    <p class="text-slate-500 leading-relaxed">
+                        We analyze your service area, competitors, and current web presence to find the "low hanging fruit" keywords others are missing.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative text-center group reveal">
+                    <div class="w-24 h-24 bg-brand-50 rounded-2xl mx-auto flex items-center justify-center mb-6 shadow-sm border border-brand-100 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
+                        <i data-lucide="hammer" class="w-10 h-10 text-brand-600 group-hover:text-white"></i>
+                    </div>
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-brand-600 font-bold text-xs py-1 px-3 rounded-full border border-brand-100 shadow-sm">STEP 02</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">The Custom Build</h3>
+                    <p class="text-slate-500 leading-relaxed">
+                        We deploy a high-performance website and set up your Google Ads campaigns targeting high-margin jobs like hardscaping & install.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative text-center group reveal">
+                    <div class="w-24 h-24 bg-brand-50 rounded-2xl mx-auto flex items-center justify-center mb-6 shadow-sm border border-brand-100 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
+                        <i data-lucide="rocket" class="w-10 h-10 text-brand-600 group-hover:text-white"></i>
+                    </div>
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-brand-600 font-bold text-xs py-1 px-3 rounded-full border border-brand-100 shadow-sm">STEP 03</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Launch & Scale</h3>
+                    <p class="text-slate-500 leading-relaxed">
+                        We go live. Calls start recording. We meet monthly to review data and optimize, ensuring your cost-per-lead drops over time.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Services / Process Details -->
+    <section id="features" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="space-y-24">
+                <!-- Feature 1: SEO -->
+                <div class="grid md:grid-cols-2 gap-12 lg:gap-24 items-center reveal">
+                    <div class="order-2 md:order-1 relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-brand-100 to-transparent rounded-2xl transform -rotate-3"></div>
+                        <img src="https://images.unsplash.com/photo-1596783935327-049d5602d338?auto=format&fit=crop&q=80&w=800" alt="SEO Dashboard" class="relative rounded-2xl shadow-xl border border-slate-100">
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <div class="bg-brand-50 w-12 h-12 rounded-lg flex items-center justify-center mb-6">
+                            <i data-lucide="search" class="w-6 h-6 text-brand-600"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-slate-900 mb-4">Dominating Local Search</h3>
+                        <p class="text-slate-600 text-lg leading-relaxed mb-6">
+                            When a homeowner in your town searches "patio installer" or "lawn care," who shows up? If it's not you, you're losing money. Our SEO foundation ensures you rank for the keywords that actually drive revenue, not just traffic.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 font-semibold text-slate-700">
+                                <div class="w-1.5 h-1.5 rounded-full bg-brand-500"></div> Google Map Pack Optimization
+                            </li>
+                            <li class="flex items-center gap-3 font-semibold text-slate-700">
+                                <div class="w-1.5 h-1.5 rounded-full bg-brand-500"></div> Service Area Pages
+                            </li>
+                            <li class="flex items-center gap-3 font-semibold text-slate-700">
+                                <div class="w-1.5 h-1.5 rounded-full bg-brand-500"></div> Citation Building
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Feature 2 (NEW): Content & Retention -->
+                <div class="grid md:grid-cols-2 gap-12 lg:gap-24 items-center reveal">
+                    <div>
+                        <div class="bg-brand-50 w-12 h-12 rounded-lg flex items-center justify-center mb-6">
+                            <i data-lucide="mail-open" class="w-6 h-6 text-brand-600"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-slate-900 mb-4">The Content Engine</h3>
+                        <p class="text-slate-600 text-lg leading-relaxed mb-6">
+                            You hate writing blogs. We do it for you. We create industry-specific articles that Google loves and send automated newsletters to your past clients so they remember to book Spring Cleanups and Fall Aeration.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 font-semibold text-slate-700">
+                                <div class="w-1.5 h-1.5 rounded-full bg-brand-500"></div> Monthly SEO Blog Posts
+                            </li>
+                            <li class="flex items-center gap-3 font-semibold text-slate-700">
+                                <div class="w-1.5 h-1.5 rounded-full bg-brand-500"></div> Seasonal Client Newsletters
+                            </li>
+                            <li class="flex items-center gap-3 font-semibold text-slate-700">
+                                <div class="w-1.5 h-1.5 rounded-full bg-brand-500"></div> Automated Review Requests
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-l from-brand-100 to-transparent rounded-2xl transform rotate-3"></div>
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=800" alt="Email Marketing" class="relative rounded-2xl shadow-xl border border-slate-100">
+                    </div>
+                </div>
+
+                <!-- Feature 3: Ads -->
+                <div class="grid md:grid-cols-2 gap-12 lg:gap-24 items-center reveal">
+                    <div class="order-2 md:order-1 relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-brand-100 to-transparent rounded-2xl transform -rotate-3"></div>
+                        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=800" alt="Google Ads Results" class="relative rounded-2xl shadow-xl border border-slate-100">
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <div class="bg-brand-50 w-12 h-12 rounded-lg flex items-center justify-center mb-6">
+                            <i data-lucide="mouse-pointer-2" class="w-6 h-6 text-brand-600"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-slate-900 mb-4">High-Intent Google Ads</h3>
+                        <p class="text-slate-600 text-lg leading-relaxed mb-6">
+                            Need work <i>this week</i>? SEO takes time, but Google Ads are instant. We run targeted campaigns specifically for high-margin jobs like Hardscaping, Lighting, and Installation. We don't waste budget on "lawn mowing" clicks unless you want volume.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 font-semibold text-slate-700">
+                                <div class="w-1.5 h-1.5 rounded-full bg-brand-500"></div> Negative Keyword Filtering
+                            </li>
+                            <li class="flex items-center gap-3 font-semibold text-slate-700">
+                                <div class="w-1.5 h-1.5 rounded-full bg-brand-500"></div> High-Ticket Focusing
+                            </li>
+                            <li class="flex items-center gap-3 font-semibold text-slate-700">
+                                <div class="w-1.5 h-1.5 rounded-full bg-brand-500"></div> Call Tracking & Recording
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Portfolio -->
+    <section id="portfolio" class="py-24 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Built for Conversion</h2>
+                    <p class="text-slate-600 text-lg max-w-2xl">We don't just make "pretty" websites. We build sales machines designed to convert visitors into booked jobs.</p>
+                </div>
+                <a href="#audit" class="hidden md:flex items-center gap-2 text-brand-600 font-bold hover:text-brand-700 transition-colors">View All Projects <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 reveal">
+                <!-- Project 1 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=600" alt="Modern Hardscaping Site" class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                        <span class="text-brand-400 text-xs font-bold uppercase tracking-widest mb-2 block">Design Build</span>
+                        <h3 class="text-white text-xl font-bold">Oak & Stone Landscapes</h3>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&q=80&w=600" alt="Lawn Care Site" class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                        <span class="text-brand-400 text-xs font-bold uppercase tracking-widest mb-2 block">Maintenance</span>
+                        <h3 class="text-white text-xl font-bold">Premier Turf Co.</h3>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1621236378699-8597fab6a0b2?auto=format&fit=crop&q=80&w=600" alt="Tree Service Site" class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                        <span class="text-brand-400 text-xs font-bold uppercase tracking-widest mb-2 block">Tree Service</span>
+                        <h3 class="text-white text-xl font-bold">Arbor Experts Inc.</h3>
+                    </div>
+                </div>
+            </div>
+            
+             <a href="#audit" class="md:hidden mt-8 flex justify-center items-center gap-2 text-brand-600 font-bold hover:text-brand-700 transition-colors">View All Projects <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </div>
+    </section>
+
+    <!-- Us vs Them Comparison -->
+    <section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Why Specialists Win</h2>
+                <p class="text-slate-600 text-lg">Stop paying general agencies to "learn on your dime." We hit the ground running.</p>
+            </div>
+
+            <div class="overflow-hidden rounded-3xl border border-slate-200 shadow-xl reveal">
+                <div class="grid grid-cols-3 bg-slate-50 border-b border-slate-200">
+                    <div class="p-6 md:p-8 flex items-end">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">The Comparison</span>
+                    </div>
+                    <div class="p-6 md:p-8 bg-white border-x border-brand-100 relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-brand-500"></div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <div class="bg-brand-500 p-1 rounded-md">
+                                <i data-lucide="sprout" class="h-4 w-4 text-white"></i>
+                            </div>
+                            <span class="font-bold text-slate-900">Turf Pro Digital</span>
+                        </div>
+                        <p class="text-xs text-brand-600 font-bold">The Green Industry Experts</p>
+                    </div>
+                    <div class="p-6 md:p-8 flex flex-col justify-end opacity-60">
+                        <span class="font-bold text-slate-900 block mb-1">General Agencies</span>
+                        <p class="text-xs text-slate-500">Jack of all trades, master of none</p>
+                    </div>
+                </div>
+
+                <!-- Row 1 -->
+                <div class="grid grid-cols-3 border-b border-slate-100 hover:bg-slate-50/50 transition-colors group">
+                    <div class="p-6 md:p-8 flex items-center">
+                        <span class="font-bold text-slate-700">Industry Focus</span>
+                    </div>
+                    <div class="p-6 md:p-8 bg-brand-50/30 border-x border-brand-100 flex items-center gap-3">
+                        <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-500 shrink-0"></i>
+                        <span class="text-sm font-semibold text-slate-800">100% Landscaping & Lawn</span>
+                    </div>
+                    <div class="p-6 md:p-8 flex items-center gap-3 opacity-60">
+                        <i data-lucide="x-circle" class="w-6 h-6 text-slate-300 shrink-0"></i>
+                        <span class="text-sm text-slate-500">Dentists, Restaurants, & You</span>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="grid grid-cols-3 border-b border-slate-100 hover:bg-slate-50/50 transition-colors group">
+                    <div class="p-6 md:p-8 flex items-center">
+                        <span class="font-bold text-slate-700">Content Strategy</span>
+                    </div>
+                    <div class="p-6 md:p-8 bg-brand-50/30 border-x border-brand-100 flex items-center gap-3">
+                        <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-500 shrink-0"></i>
+                        <span class="text-sm font-semibold text-slate-800">We write it (We know the lingo)</span>
+                    </div>
+                    <div class="p-6 md:p-8 flex items-center gap-3 opacity-60">
+                        <i data-lucide="x-circle" class="w-6 h-6 text-slate-300 shrink-0"></i>
+                        <span class="text-sm text-slate-500">You write it (They don't know mulch)</span>
+                    </div>
+                </div>
+
+                <!-- Row 3: Speed -->
+                <div class="grid grid-cols-3 border-b border-slate-100 hover:bg-slate-50/50 transition-colors group">
+                    <div class="p-6 md:p-8 flex items-center">
+                        <span class="font-bold text-slate-700">Speed to Results</span>
+                    </div>
+                    <div class="p-6 md:p-8 bg-brand-50/30 border-x border-brand-100 flex items-center gap-3">
+                        <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-500 shrink-0"></i>
+                        <span class="text-sm font-semibold text-slate-800">Day 1 (Proven System)</span>
+                    </div>
+                    <div class="p-6 md:p-8 flex items-center gap-3 opacity-60">
+                        <i data-lucide="x-circle" class="w-6 h-6 text-slate-300 shrink-0"></i>
+                        <span class="text-sm text-slate-500">Months (Trial & Error)</span>
+                    </div>
+                </div>
+
+                <!-- Row 4: Asset Ownership -->
+                <div class="grid grid-cols-3 border-b border-slate-100 hover:bg-slate-50/50 transition-colors group">
+                    <div class="p-6 md:p-8 flex items-center">
+                        <span class="font-bold text-slate-700">Asset Ownership</span>
+                    </div>
+                    <div class="p-6 md:p-8 bg-brand-50/30 border-x border-brand-100 flex items-center gap-3">
+                        <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-500 shrink-0"></i>
+                        <span class="text-sm font-semibold text-slate-800">You Own Everything</span>
+                    </div>
+                    <div class="p-6 md:p-8 flex items-center gap-3 opacity-60">
+                        <i data-lucide="x-circle" class="w-6 h-6 text-slate-300 shrink-0"></i>
+                        <span class="text-sm text-slate-500">Leased / Held Hostage</span>
+                    </div>
+                </div>
+
+                <!-- Row 5: Contracts -->
+                <div class="grid grid-cols-3 hover:bg-slate-50/50 transition-colors group">
+                    <div class="p-6 md:p-8 flex items-center">
+                        <span class="font-bold text-slate-700">Contracts</span>
+                    </div>
+                    <div class="p-6 md:p-8 bg-brand-50/30 border-x border-brand-100 flex items-center gap-3">
+                        <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-500 shrink-0"></i>
+                        <span class="text-sm font-semibold text-slate-800">Month-to-Month</span>
+                    </div>
+                    <div class="p-6 md:p-8 flex items-center gap-3 opacity-60">
+                        <i data-lucide="x-circle" class="w-6 h-6 text-slate-300 shrink-0"></i>
+                        <span class="text-sm text-slate-500">12-Month Lock-in</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: FAQ -->
+    <section id="faq" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-extrabold text-center text-slate-900 mb-12 reveal">Common Questions</h2>
+            
+            <div class="space-y-4 reveal">
+                <!-- Question 1 -->
+                <details class="group bg-slate-50 p-6 rounded-2xl border border-slate-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg text-slate-900">
+                        <span>Do I own my website?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 toggle-icon"></i>
+                    </summary>
+                    <p class="mt-4 text-slate-600 leading-relaxed">
+                        Yes, 100%. Unlike other agencies that hold your site hostage, you own the domain, the design, and the content. If you ever decide to leave, you take it with you.
+                    </p>
+                </details>
+
+                <!-- Question 2 -->
+                <details class="group bg-slate-50 p-6 rounded-2xl border border-slate-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg text-slate-900">
+                        <span>Are there long-term contracts?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 toggle-icon"></i>
+                    </summary>
+                    <p class="mt-4 text-slate-600 leading-relaxed">
+                        No. We operate on a month-to-month basis. We believe we should earn your business every month with results, not lock you into a 12-month agreement.
+                    </p>
+                </details>
+
+                <!-- Question 3 -->
+                <details class="group bg-slate-50 p-6 rounded-2xl border border-slate-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg text-slate-900">
+                        <span>How long until I see results?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 toggle-icon"></i>
+                    </summary>
+                    <p class="mt-4 text-slate-600 leading-relaxed">
+                        Google Ads produce leads almost immediately (within 48-72 hours of launch). Local SEO typically takes 3-6 months to build significant momentum, but provides the highest long-term ROI.
+                    </p>
+                </details>
+
+                <!-- Question 4 -->
+                <details class="group bg-slate-50 p-6 rounded-2xl border border-slate-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg text-slate-900">
+                        <span>Do you work with other industries?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 toggle-icon"></i>
+                    </summary>
+                    <p class="mt-4 text-slate-600 leading-relaxed">
+                        No. We specialize exclusively in the Green Industry (Landscaping, Lawn Care, Tree Service, Hardscaping). This focus allows us to know exactly what keywords work and what homeowners are looking for.
+                    </p>
+                </details>
+
+                <!-- Question 5 (New) -->
+                <details class="group bg-slate-50 p-6 rounded-2xl border border-slate-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg text-slate-900">
+                        <span>Is Ad Spend included in the price?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 toggle-icon"></i>
+                    </summary>
+                    <p class="mt-4 text-slate-600 leading-relaxed">
+                        No, the "Market Leader" package covers the professional management, optimization, and reporting of your campaigns. You pay Google directly for the ad clicks (Ad Spend), which gives you full control and transparency over your budget.
+                    </p>
+                </details>
+
+                <!-- Question 6 (New) -->
+                <details class="group bg-slate-50 p-6 rounded-2xl border border-slate-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg text-slate-900">
+                        <span>Do I have to write the emails/blogs?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 toggle-icon"></i>
+                    </summary>
+                    <p class="mt-4 text-slate-600 leading-relaxed">
+                        Not at all. In the "Authority Partner" package, we handle all the writing. We know the difference between dethatching and aerating, so the content is accurate and professional without you needing to lift a finger.
+                    </p>
+                </details>
+
+                <!-- Question 7 (New) -->
+                <details class="group bg-slate-50 p-6 rounded-2xl border border-slate-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg text-slate-900">
+                        <span>Can I upgrade my package later?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 toggle-icon"></i>
+                    </summary>
+                    <p class="mt-4 text-slate-600 leading-relaxed">
+                        Absolutely. Many of our clients start with the "Growth Partner" package to build their foundation and upgrade to "Authority" or "Market Leader" once they have the crew capacity to handle more leads.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: ROI Calculator -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 border border-slate-100 reveal">
+                <div class="text-center mb-10">
+                    <span class="text-brand-600 font-bold text-sm tracking-widest uppercase">The Profit Engine</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2">Stop Overpaying for Leads</h2>
+                    <p class="text-slate-500 mt-2">Compare your current lead sources (Angi, Thumbtack, Shared Leads) with our exclusive system.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div class="space-y-8">
+                        <!-- Input 1: Current Cost Per Lead -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="font-bold text-slate-700">Current Cost Per Lead</label>
+                                <span class="font-bold text-brand-600" id="current-cpl-display">$65</span>
+                            </div>
+                            <input type="range" min="20" max="200" step="5" value="65" id="current-cpl-slider" class="w-full">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1">
+                                <span>$20</span>
+                                <span>$200</span>
+                            </div>
+                        </div>
+
+                        <!-- Input 2: Leads Per Year -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="font-bold text-slate-700">Total Leads Per Year</label>
+                                <span class="font-bold text-brand-600" id="leads-year-display">100</span>
+                            </div>
+                            <input type="range" min="0" max="500" step="10" value="100" id="leads-year-slider" class="w-full">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1">
+                                <span>0</span>
+                                <span>500</span>
+                            </div>
+                        </div>
+
+                        <!-- Input 3: Average Order Value -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="font-bold text-slate-700">Average Order Value</label>
+                                <span class="font-bold text-brand-600" id="aov-display">$3,500</span>
+                            </div>
+                            <input type="range" min="500" max="20000" step="500" value="3500" id="aov-slider" class="w-full">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1">
+                                <span>$500</span>
+                                <span>$20k</span>
+                            </div>
+                        </div>
+
+                        <!-- Input 4: Gross Margin -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="font-bold text-slate-700">Gross Margin</label>
+                                <span class="font-bold text-brand-600" id="margin-display">40%</span>
+                            </div>
+                            <input type="range" min="10" max="80" step="5" value="40" id="margin-slider" class="w-full">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1">
+                                <span>10%</span>
+                                <span>80%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-2 text-xs text-slate-500 bg-slate-100 p-3 rounded-lg">
+                            <i data-lucide="info" class="w-4 h-4"></i>
+                            <span>Calculations assume a standard <strong>10% lead-to-sale conversion rate</strong>.</span>
+                        </div>
+                    </div>
+
+                    <!-- Results Panel -->
+                    <div class="flex flex-col justify-between bg-slate-900 text-white p-8 rounded-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500 rounded-full blur-[80px] opacity-10 pointer-events-none"></div>
+                        
+                        <div class="space-y-6 relative z-10">
+                            <div>
+                                <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Estimated Turf Pro CPL</p>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-4xl font-extrabold text-white" id="new-cpl-display">$26</span>
+                                    <span class="text-brand-400 text-sm font-bold" id="savings-badge">(-75%)</span>
+                                </div>
+                                <p class="text-slate-500 text-xs mt-1">We lower CPL by ~75% via organic search.</p>
+                            </div>
+
+                            <div class="w-full h-px bg-slate-700"></div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-slate-400 text-xs mb-1">Annual Revenue</p>
+                                    <p class="text-xl font-bold text-white" id="annual-revenue-display">$70,000</p>
+                                </div>
+                                <div>
+                                    <p class="text-slate-400 text-xs mb-1">Marketing Savings</p>
+                                    <p class="text-xl font-bold text-emerald-400" id="annual-savings-display">$7,800</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-800 rounded-xl p-4 border border-slate-700">
+                                <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">Total Annual Profit</p>
+                                <div class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-emerald-400" id="total-profit-display">
+                                    $22,800
+                                </div>
+                                <p class="text-xs text-slate-500 mt-2">Gross Profit - Marketing Costs</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <a href="#audit" class="block w-full py-3 bg-brand-600 hover:bg-brand-500 text-white font-bold text-center rounded-xl transition-colors shadow-lg shadow-brand-900/50">
+                                Start Saving Today
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Audit Form -->
+    <section id="audit" class="py-24 bg-brand-900 relative overflow-hidden">
+        <!-- Background Decor -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-800 rounded-full blur-3xl opacity-30 -translate-y-1/2 translate-x-1/3"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-emerald-900 rounded-full blur-3xl opacity-30 translate-y-1/2 -translate-x-1/3"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Left: Copy -->
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-800 border border-brand-700 text-white text-xs font-bold uppercase tracking-wide mb-6">
+                        Limited Availability
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                        See Exactly Why You're <br/>
+                        <span class="text-brand-400">Losing Jobs to Competitors.</span>
+                    </h2>
+                    <p class="text-brand-100 text-lg mb-8 leading-relaxed">
+                        Get a free, custom video audit of your online presence. We'll review your website, Google rankings, and competitor strategies—no sales pressure, just value.
+                    </p>
+                    
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center gap-4 text-white">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
+                                <i data-lucide="video" class="w-6 h-6 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">5-Minute Video Analysis</h4>
+                                <p class="text-sm text-brand-200">Sent directly to your inbox within 24 hours.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 text-white">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
+                                <i data-lucide="target" class="w-6 h-6 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Actionable Keyword Plan</h4>
+                                <p class="text-sm text-brand-200">See the exact keywords your competitors use.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="bg-white rounded-3xl p-8 shadow-2xl reveal">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6">Get Your Free Audit</h3>
+                    <form onsubmit="event.preventDefault(); alert('Thanks! We will send your video audit shortly.');" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">First Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Last Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Company Website</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all" placeholder="www.yourcompany.com">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all" placeholder="john@company.com">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Biggest Challenge?</label>
+                            <select class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all">
+                                <option>Not enough leads</option>
+                                <option>Poor lead quality</option>
+                                <option>Website needs update</option>
+                                <option>Just starting out</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-600 text-white font-bold text-lg py-4 rounded-xl hover:bg-brand-700 transition-all shadow-lg shadow-brand-600/20 mt-2">
+                            Send Me The Video
+                        </button>
+                        <p class="text-xs text-center text-slate-400 mt-4">No credit card required. We respect your privacy.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="bg-brand-600 p-1.5 rounded-lg">
+                            <i data-lucide="sprout" class="h-5 w-5 text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">TurfPro<span class="text-brand-500">Digital</span></span>
+                    </div>
+                    <p class="text-slate-400 max-w-sm leading-relaxed mb-6">
+                        We help lawn care and landscaping business owners build 7-figure companies through intelligent web design and local SEO.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">Services</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#" class="hover:text-brand-500 transition-colors">Web Design</a></li>
+                        <li><a href="#" class="hover:text-brand-500 transition-colors">Local SEO</a></li>
+                        <li><a href="#" class="hover:text-brand-500 transition-colors">Google Ads Management</a></li>
+                        <li><a href="#" class="hover:text-brand-500 transition-colors">Hosting & Maintenance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">Company</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#" class="hover:text-brand-500 transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-brand-500 transition-colors">Case Studies</a></li>
+                        <li><a href="#" class="hover:text-brand-500 transition-colors">Blog</a></li>
+                        <li><a href="#audit" class="hover:text-brand-500 transition-colors">Get Free Audit</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-16 pt-8 border-t border-slate-800 text-center text-sm text-slate-500">
+                &copy; 2025 Turf Pro Digital. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- Billing Toggle Logic ---
+        let isAnnual = true; 
+
+        function toggleBilling() {
+            setBilling(!isAnnual);
+        }
+
+        function setBilling(annual) {
+            isAnnual = annual;
+            const circle = document.getElementById('toggle-circle');
+            const bg = document.getElementById('billing-toggle');
+            
+            const priceGrowth = document.getElementById('price-growth');
+            const priceAuthority = document.getElementById('price-authority');
+            const priceAds = document.getElementById('price-ads');
+            
+            const textGrowth = document.getElementById('billing-text-growth');
+            const textAuthority = document.getElementById('billing-text-authority');
+            const textAds = document.getElementById('billing-text-ads');
+
+            // Safety check: ensure elements exist before trying to style them
+            if (!circle || !bg || !priceGrowth) return;
+
+            if (isAnnual) {
+                // Switch to Annual
+                circle.style.transform = 'translateX(32px)'; 
+                bg.classList.remove('bg-slate-200');
+                bg.classList.add('bg-brand-100');
+                
+                // Animate numbers
+                animateValue(priceGrowth, 499, 349, 300);
+                if(priceAuthority) animateValue(priceAuthority, 749, 599, 300);
+                if(priceAds) animateValue(priceAds, 1249, 1099, 300);
+                
+                if(textGrowth) textGrowth.innerText = 'billed annually';
+                if(textAuthority) textAuthority.innerText = 'billed annually';
+                if(textAds) textAds.innerText = 'billed annually';
+            } else {
+                // Switch to Monthly
+                circle.style.transform = 'translateX(0px)';
+                bg.classList.add('bg-slate-200');
+                bg.classList.remove('bg-brand-100');
+                
+                // Animate numbers
+                animateValue(priceGrowth, 349, 499, 300);
+                if(priceAuthority) animateValue(priceAuthority, 599, 749, 300);
+                if(priceAds) animateValue(priceAds, 1099, 1249, 300);
+                
+                if(textGrowth) textGrowth.innerText = 'monthly billing';
+                if(textAuthority) textAuthority.innerText = 'monthly billing';
+                if(textAds) textAds.innerText = 'monthly billing';
+            }
+        }
+
+        // --- Animated Number Counter ---
+        function animateValue(obj, start, end, duration) {
+            if (!obj) return;
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // --- Scroll Reveal Animation ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+
+        // --- NEW Profit Engine Calculator Logic ---
+        const currentCplSlider = document.getElementById('current-cpl-slider');
+        const leadsYearSlider = document.getElementById('leads-year-slider');
+        const aovSlider = document.getElementById('aov-slider');
+        const marginSlider = document.getElementById('margin-slider');
+
+        const currentCplDisplay = document.getElementById('current-cpl-display');
+        const leadsYearDisplay = document.getElementById('leads-year-display');
+        const aovDisplay = document.getElementById('aov-display');
+        const marginDisplay = document.getElementById('margin-display');
+
+        const newCplDisplay = document.getElementById('new-cpl-display');
+        const savingsBadge = document.getElementById('savings-badge');
+        const annualRevenueDisplay = document.getElementById('annual-revenue-display');
+        const annualSavingsDisplay = document.getElementById('annual-savings-display');
+        const totalProfitDisplay = document.getElementById('total-profit-display');
+        
+        function updateProfitEngine() {
+            if (!currentCplSlider) return; // Safety check
+
+            // Get inputs
+            const currentCpl = parseInt(currentCplSlider.value);
+            const leadsYear = parseInt(leadsYearSlider.value);
+            const aov = parseInt(aovSlider.value);
+            const margin = parseInt(marginSlider.value) / 100;
+            const conversionRate = 0.10; // Fixed at 10%
+
+            // Calculate Efficiency Drop (Fixed 75% drop)
+            const dropPercentage = 0.75; 
+            
+            const newCpl = Math.round(currentCpl * (1 - dropPercentage));
+            
+            // Financials
+            const totalJobs = leadsYear * conversionRate;
+            const annualRevenue = totalJobs * aov;
+            const grossProfit = annualRevenue * margin;
+            
+            const oldMarketingCost = leadsYear * currentCpl;
+            const newMarketingCost = leadsYear * newCpl;
+            const marketingSavings = oldMarketingCost - newMarketingCost;
+            
+            const totalProfit = grossProfit - newMarketingCost;
+
+            // Update UI
+            if(currentCplDisplay) currentCplDisplay.innerText = '$' + currentCpl;
+            if(leadsYearDisplay) leadsYearDisplay.innerText = leadsYear;
+            if(aovDisplay) aovDisplay.innerText = '$' + aov.toLocaleString();
+            if(marginDisplay) marginDisplay.innerText = (margin * 100).toFixed(0) + '%';
+
+            if(newCplDisplay) newCplDisplay.innerText = '$' + newCpl;
+            if(savingsBadge) savingsBadge.innerText = `(-${(dropPercentage * 100).toFixed(0)}%)`;
+            
+            if(annualRevenueDisplay) annualRevenueDisplay.innerText = '$' + Math.round(annualRevenue).toLocaleString();
+            if(annualSavingsDisplay) annualSavingsDisplay.innerText = '$' + Math.round(marketingSavings).toLocaleString();
+            if(totalProfitDisplay) totalProfitDisplay.innerText = '$' + Math.round(totalProfit).toLocaleString();
+        }
+
+        // Add Listeners safely
+        if(currentCplSlider) currentCplSlider.addEventListener('input', updateProfitEngine);
+        if(leadsYearSlider) leadsYearSlider.addEventListener('input', updateProfitEngine);
+        if(aovSlider) aovSlider.addEventListener('input', updateProfitEngine);
+        if(marginSlider) marginSlider.addEventListener('input', updateProfitEngine);
+        
+        // Initialize safely once DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProfitEngine();
+            setBilling(true);
+        });
+        
+    </script>
+</body>
+</html>
