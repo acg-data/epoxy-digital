@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Info } from 'lucide-react';
 
 export default function ROICalculator() {
@@ -43,7 +43,7 @@ export default function ROICalculator() {
                   step="5"
                   value={currentCpl}
                   onChange={(e) => setCurrentCpl(Number(e.target.value))}
-                  className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600"
+                  className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-red-600"
                 />
                 <div className="flex justify-between text-xs text-slate-400 mt-1">
                   <span>$20</span>
@@ -63,7 +63,7 @@ export default function ROICalculator() {
                   step="10"
                   value={leadsYear}
                   onChange={(e) => setLeadsYear(Number(e.target.value))}
-                  className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600"
+                  className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-red-600"
                 />
                 <div className="flex justify-between text-xs text-slate-400 mt-1">
                   <span>0</span>
@@ -83,7 +83,7 @@ export default function ROICalculator() {
                   step="500"
                   value={aov}
                   onChange={(e) => setAov(Number(e.target.value))}
-                  className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600"
+                  className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-red-600"
                 />
                 <div className="flex justify-between text-xs text-slate-400 mt-1">
                   <span>$500</span>
@@ -103,7 +103,7 @@ export default function ROICalculator() {
                   step="5"
                   value={margin}
                   onChange={(e) => setMargin(Number(e.target.value))}
-                  className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600"
+                  className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-red-600"
                 />
                 <div className="flex justify-between text-xs text-slate-400 mt-1">
                   <span>10%</span>
@@ -117,43 +117,43 @@ export default function ROICalculator() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between bg-slate-900 text-white p-6 md:p-8 rounded-2xl relative overflow-hidden min-h-[400px]">
+            <div className="flex flex-col justify-between bg-slate-200 text-slate-900 p-6 md:p-8 rounded-2xl relative overflow-hidden min-h-[400px]">
               <div className="absolute top-0 right-0 w-64 h-64 bg-brand-500 rounded-full blur-[80px] opacity-10 pointer-events-none"></div>
 
               <div className="space-y-6 relative z-10">
                 <div>
-                  <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Estimated Turf Pro CPL</p>
+                  <p className="text-slate-600 text-xs font-bold uppercase tracking-widest mb-1">Estimated Epoxy Digital CPL</p>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl md:text-4xl font-extrabold text-white">${newCpl}</span>
-                    <span className="text-brand-400 text-sm font-bold">(-{(dropPercentage * 100).toFixed(0)}%)</span>
+                    <span className="text-3xl md:text-4xl font-extrabold text-slate-900">${newCpl}</span>
+                    <span className="text-red-600 text-sm font-bold">(-{(dropPercentage * 100).toFixed(0)}%)</span>
                   </div>
-                  <p className="text-slate-500 text-xs mt-1">We lower CPL by ~75% via organic search.</p>
+                  <p className="text-slate-600 text-xs mt-1">We lower CPL by ~75% via organic search.</p>
                 </div>
 
-                <div className="w-full h-px bg-slate-700"></div>
+                <div className="w-full h-px bg-slate-400"></div>
 
                 <div className="grid grid-cols-2 gap-3 md:gap-4">
                   <div>
-                    <p className="text-slate-400 text-xs mb-1">Annual Revenue</p>
-                    <p className="text-lg md:text-xl font-bold text-white">${Math.round(annualRevenue).toLocaleString()}</p>
+                    <p className="text-slate-600 text-xs mb-1">Annual Revenue</p>
+                    <p className="text-lg md:text-xl font-bold text-slate-900">${Math.round(annualRevenue).toLocaleString()}</p>
                   </div>
                   <div>
-                    <p className="text-slate-400 text-xs mb-1">Marketing Savings</p>
-                    <p className="text-lg md:text-xl font-bold text-brand-400">${Math.round(marketingSavings).toLocaleString()}</p>
+                    <p className="text-slate-600 text-xs mb-1">Marketing Savings</p>
+                    <p className="text-lg md:text-xl font-bold text-red-600">${Math.round(marketingSavings).toLocaleString()}</p>
                   </div>
                 </div>
 
-                <div className="bg-slate-800 rounded-xl p-4 border border-slate-700">
-                  <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">Total Annual Profit</p>
-                  <div className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-brand-400">
+                <div className="bg-white rounded-xl p-4 border border-slate-300">
+                  <p className="text-slate-600 text-xs font-bold uppercase tracking-widest mb-2">Total Annual Profit</p>
+                  <div className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-500">
                     ${Math.round(totalProfit).toLocaleString()}
                   </div>
-                  <p className="text-xs text-slate-500 mt-2">Gross Profit - Marketing Costs</p>
+                  <p className="text-xs text-slate-600 mt-2">Gross Profit - Marketing Costs</p>
                 </div>
               </div>
 
               <div className="mt-8">
-                <a href="#audit" className="block w-full py-3 bg-brand-600 hover:bg-brand-500 text-white font-bold text-center rounded-xl transition-colors shadow-lg shadow-brand-900/50">
+                <a href="#audit" className="block w-full py-3 bg-red-600 hover:bg-red-500 text-white font-bold text-center rounded-xl transition-colors shadow-lg shadow-red-900/50">
                   Start Saving Today
                 </a>
               </div>
